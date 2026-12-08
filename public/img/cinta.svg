@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-labelledby="title desc">
+<title id="title">Cinta decorativa para sombrero</title>
+<desc id="desc">Cinta artesanal color terracota con motivos geométricos andinos, nudo y flecos.</desc>
+<rect width="500" height="500" rx="28" fill="#fff1d7"/>
+<ellipse cx="250" cy="425" rx="185" ry="22" fill="#e6c99b" opacity=".45"/>
+<!-- Banda -->
+<path d="M72 170 C70 105 410 105 414 170 L414 265 C410 330 70 330 72 265Z" fill="#a83224"/>
+<path d="M72 185 C72 132 410 132 414 185 L414 250 C410 303 72 303 72 250Z" fill="#f5dfb6"/>
+<path d="M72 177 C72 145 410 145 414 177 L414 195 C410 163 72 163 72 195Z" fill="#c8472d"/>
+<path d="M72 245 C72 277 410 277 414 245 L414 265 C410 310 70 310 72 265Z" fill="#c8472d"/>
+<path d="M72 195 C72 163 410 163 414 195" fill="none" stroke="#5b2c22" stroke-width="8"/>
+<path d="M72 245 C72 277 410 277 414 245" fill="none" stroke="#5b2c22" stroke-width="8"/>
+<!-- Motivos geométricos -->
+<g fill="#b83c2b" stroke="#5b2c22" stroke-width="7">
+ <path d="M120 205l27 27-27 27-27-27z"/>
+ <path d="M210 205l27 27-27 27-27-27z"/>
+ <path d="M300 205l27 27-27 27-27-27z"/>
+ <path d="M390 205l27 27-27 27-27-27z"/>
+</g>
+<g fill="#fff1d7">
+ <path d="M120 219l13 13-13 13-13-13z"/>
+ <path d="M210 219l13 13-13 13-13-13z"/>
+ <path d="M300 219l13 13-13 13-13-13z"/>
+ <path d="M390 219l13 13-13 13-13-13z"/>
+</g>
+<g fill="#5b2c22"><circle cx="165" cy="232" r="7"/><circle cx="255" cy="232" r="7"/><circle cx="345" cy="232" r="7"/></g>
+<!-- Nudo y caídas -->
+<path d="M365 155 Q405 115 435 150 Q460 185 425 215 Q395 230 370 205Z" fill="#c8472d" stroke="#8d2e23" stroke-width="7"/>
+<path d="M400 190 Q420 245 385 360 L345 370 Q365 260 370 205Z" fill="#b83c2b"/>
+<path d="M425 195 Q455 255 470 345 L430 370 Q420 270 400 210Z" fill="#c8472d"/>
+<path d="M385 230 L410 250 L390 315 L365 310Z M435 235 L452 285 L430 305 L418 255Z" fill="#f5dfb6" stroke="#5b2c22" stroke-width="6"/>
+<path d="M380 255l18 18-18 18-18-18z M435 260l16 16-16 16-16-16z" fill="#b83c2b" stroke="#5b2c22" stroke-width="5"/>
+<!-- Flecos -->
+<g stroke="#a83224" stroke-width="8" stroke-linecap="round">
+ <path d="M350 365l-10 28 M365 365l-5 32 M380 365l0 34 M395 365l5 33 M410 365l10 30"/>
+ <path d="M430 365l-2 30 M445 360l5 30 M460 352l12 27"/>
+</g>
+</svg>

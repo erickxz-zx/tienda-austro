@@ -1,0 +1,16 @@
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/" aria-label="Tienda Austro, inicio">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span>Tienda Austro</span>
+    </a>
+    <nav class="main-nav" aria-label="Navegación principal">
+      <a href="/" class:active={Astro.url.pathname === "/"}>Inicio</a>
+      <a href="/productos" class:active={Astro.url.pathname === "/productos"}>Productos</a>
+      <a href="/nosotros" class:active={Astro.url.pathname === "/nosotros"}>Nosotros</a>
+      <button class="cart-toggle" type="button" data-open-cart aria-label="Abrir carrito">
+        Carrito <span class="cart-count" data-cart-count>0</span>
+      </button>
+    </nav>
+  </div>
+</header>

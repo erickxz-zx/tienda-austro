@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-labelledby="title desc">
+<title id="title">Llavero artesanal de tagua con forma de tucán</title>
+<desc id="desc">Ilustración vectorial de un tucán tallado en tagua, con argolla metálica y cordón de cuero.</desc>
+<defs>
+  <linearGradient id="tagua" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#fff3cf"/>
+    <stop offset=".55" stop-color="#efd49a"/>
+    <stop offset="1" stop-color="#c99b5c"/>
+  </linearGradient>
+  <linearGradient id="beak" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f4a33d"/>
+    <stop offset="1" stop-color="#a94d20"/>
+  </linearGradient>
+</defs>
+<rect width="500" height="500" rx="28" fill="#fff2d8"/>
+<ellipse cx="255" cy="440" rx="155" ry="18" fill="#e7c78e" opacity=".42"/>
+<!-- Argolla -->
+<circle cx="190" cy="92" r="48" fill="none" stroke="#a8a4a0" stroke-width="12"/>
+<circle cx="190" cy="92" r="48" fill="none" stroke="#f3f0eb" stroke-width="4"/>
+<!-- Cordón y nudos -->
+<path d="M225 125 Q250 145 268 175" fill="none" stroke="#70402a" stroke-width="13" stroke-linecap="round"/>
+<g fill="#7b4528" stroke="#5b301f" stroke-width="3">
+ <ellipse cx="238" cy="135" rx="13" ry="8" transform="rotate(35 238 135)"/>
+ <ellipse cx="250" cy="148" rx="13" ry="8" transform="rotate(35 250 148)"/>
+ <ellipse cx="261" cy="161" rx="13" ry="8" transform="rotate(35 261 161)"/>
+</g>
+<circle cx="275" cy="187" r="20" fill="#a85c2b" stroke="#75401f" stroke-width="4"/>
+<circle cx="268" cy="180" r="5" fill="#d99552" opacity=".8"/>
+<!-- Cuerpo del tucán tallado -->
+<path d="M178 335 Q165 270 205 222 Q232 187 278 198 Q310 205 319 245 Q340 315 300 380 Q275 421 222 410 Q184 401 178 335Z" fill="url(#tagua)" stroke="#bd9255" stroke-width="5"/>
+<!-- Cabeza -->
+<path d="M205 251 Q195 204 228 178 Q260 154 291 176 Q312 193 303 226 Q294 258 260 267Z" fill="#fff0c8" stroke="#c69a5d" stroke-width="5"/>
+<path d="M286 190 Q340 167 390 198 Q420 218 399 250 Q380 275 327 258 Q302 249 286 230Z" fill="url(#beak)" stroke="#78401f" stroke-width="6"/>
+<path d="M322 190 Q365 180 397 202 Q408 215 398 230 Q370 211 322 218Z" fill="#f8bd58" opacity=".7"/>
+<path d="M393 201 Q420 219 399 250 Q390 257 378 260 Q396 230 393 201Z" fill="#553222"/>
+<circle cx="247" cy="204" r="10" fill="#563522"/>
+<circle cx="250" cy="201" r="3.5" fill="#fff6dc"/>
+<!-- Ala tallada -->
+<path d="M190 295 Q228 251 274 272 Q299 284 298 322 Q292 366 248 382 Q211 395 184 366Z" fill="#714126" stroke="#4d2d20" stroke-width="5"/>
+<path d="M198 326 Q224 286 252 286 Q239 318 212 343Z" fill="#f5dfb7"/>
+<path d="M211 356 Q244 315 275 309 Q267 345 232 370Z" fill="#d7ad70"/>
+<path d="M233 384 Q267 350 291 340 Q284 379 250 397Z" fill="#5a3423"/>
+<!-- Cola -->
+<path d="M218 390 Q197 420 202 438 Q220 447 236 420 L252 391Z" fill="#7a482b" stroke="#57331f" stroke-width="4"/>
+<path d="M260 390 Q255 420 269 438 Q287 441 292 411 L292 382Z" fill="#9a6338" stroke="#684126" stroke-width="4"/>
+<!-- Brillo de tagua -->
+<path d="M217 239 Q229 220 248 218" fill="none" stroke="#fff9e9" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+</svg>

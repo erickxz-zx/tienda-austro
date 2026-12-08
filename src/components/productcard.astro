@@ -1,0 +1,24 @@
+---
+const { id, nombre, categoria, precio, imagen, descripcion } = Astro.props;
+---
+<article class="product-card">
+  <div class="product-image-wrap">
+    <img class="product-image" src={imagen} alt={nombre} loading="lazy" />
+  </div>
+  <div class="product-info">
+    <span class="category-tag">{categoria}</span>
+    <h3>{nombre}</h3>
+    <p>{descripcion}</p>
+    <div class="product-bottom">
+      <strong class="price">${precio.toFixed(2)}</strong>
+      <button
+        class="button button-small"
+        type="button"
+        data-add-to-cart
+        data-id={id}
+        data-name={nombre}
+        data-price={precio}
+      >Agregar</button>
+    </div>
+  </div>
+</article>

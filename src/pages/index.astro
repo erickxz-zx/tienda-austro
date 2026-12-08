@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/productcard.astro";
+import { productos } from "../data/productos.js";
+const destacados = productos.filter((producto) => producto.destacado).slice(0, 3);
+---
+<Layout titulo="Inicio" descripcion="Artesanías tradicionales hechas a mano en el Austro ecuatoriano">
+  <section class="hero">
+    <span class="hero-label">TRADICIÓN · CULTURA · ARTESANÍA</span>
+    <h1>El arte del Austro,<br />hecho con las manos.</h1>
+    <p>Descubre piezas únicas elaboradas por artesanos de nuestra región.</p>
+    <a href="/productos" class="button">Explorar catálogo</a>
+  </section>
+  <section class="page-container featured-section">
+    <div class="section-heading">
+      <div><h2>Productos destacados</h2><p class="page-subtitle">Una selección de nuestras artesanías favoritas.</p></div>
+      <a class="text-link" href="/productos">Ver todos los productos →</a>
+    </div>
+    <div class="grilla">
+      {destacados.map((producto) => <ProductCard {...producto} />)}
+    </div>
+  </section>
+  <style>
+    .hero{position:relative;overflow:hidden}
+    .hero-label{display:inline-block;color:#a94830;font-size:11px;font-weight:800;letter-spacing:2px;margin-bottom:14px}
+    .hero h1{line-height:1.08;max-width:700px}
+    .featured-section{padding-top:0}
+    .featured-section .page-subtitle{margin:7px 0 0}
+  </style>
+</Layout>
