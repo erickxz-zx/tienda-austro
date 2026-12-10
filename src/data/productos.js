@@ -1,3 +1,5 @@
+
+// Lista de productos de Tienda Austro
 export const productos = [
   {
     id: 1,
@@ -57,7 +59,7 @@ export const productos = [
     id: 7,
     nombre: "Poncho andino",
     categoria: "Textiles",
-    precio: 22.00,
+    precio: 30.00,
     imagen: "/img/ponchoandino.svg",
     descripcion: "Poncho andino tejido artesanalmente en Ecuador.",
     destacado: true,
@@ -66,19 +68,32 @@ export const productos = [
     id: 8,
     nombre: "Cinta decorativa",
     categoria: "Sombreros",
-    precio: 22.00,
+    precio: 7.00,
     imagen: "/img/cinta.svg",
-    descripcion: "cinta decorativa artesanal andina.",
+    descripcion: "Cinta decorativa artesanal andina.",
     destacado: true,
   },
-    {
+  {
     id: 9,
-    nombre: "Llavero tucan",
+    nombre: "Llavero tucán",
     categoria: "Artesanías",
-    precio: 22.00,
+    precio: 10.00,
     imagen: "/img/llaverotucan.svg",
     descripcion: "Llavero artesanal de tagua con forma de tucán.",
     destacado: true,
   },
 ];
 
+// Convierte un texto en un slug para usarlo como id o ruta
+export function crearSlug(texto) {
+  return texto
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replaceAll(" ", "-");
+}
+
+// Lista de categorías sin repetir
+export const categorias = [
+  ...new Set(productos.map((p) => p.categoria))
+];

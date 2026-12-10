@@ -1,50 +1,129 @@
 ---
+/*
+  productos.astro
+  Catálogo completo de Tienda Austro.
+  Semana 9: página con barra lateral y contenido
+  principal dividido por secciones.
+*/
+
 import Layout from "../layouts/Layout.astro";
 import ProductCard from "../components/productcard.astro";
-import { productos } from "../data/productos.js";
-const categorias = [...new Set(productos.map((producto) => producto.categoria))];
+import Sidebar from "../components/sidebar.astro";
+
+import {
+  productos,
+  categorias,
+  crearSlug
+} from "../data/productos.js";
 ---
-<Layout titulo="Productos" descripcion="Catálogo completo de artesanías de Tienda Austro">
-  <section class="page-container catalog-page">
-    <h1 class="page-title">Catálogo</h1>
-    <p class="page-subtitle">Encuentra artesanías únicas elaboradas por manos del Austro ecuatoriano.</p>
-    <div class="catalog-toolbar">
-      <input class="search-input" type="search" id="product-search" placeholder="Buscar un producto..." aria-label="Buscar productos" />
-      <select class="filter-select" id="category-filter" aria-label="Filtrar por categoría">
-        <option value="all">Todas las categorías</option>
-        {categorias.map((categoria) => <option value={categoria}>{categoria}</option>)}
-      </select>
+
+<Layout
+  titulo="Productos"
+  descripcion="Catálogo completo de artesanías de Tienda Austro"
+>
+
+  <div class="catalogo">
+
+    <!-- TÍTULO DEL CATÁLOGO -->
+    <header class="titulo-catalogo">
+
+      <h1>Catálogo</h1>
+
+      <p class="contador">
+        Mostrando {productos.length} productos en {categorias.length} categorías
+      </p>
+
+    </header>
+
+    <!-- BARRA LATERAL -->
+    <Sidebar />
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <div class="principal">
+
+      {
+        categorias.map((cat) => (
+
+          <section class="seccion" id={crearSlug(cat)}>
+
+            <h2>{cat}</h2>
+
+            <div class="grilla">
+
+              {productos
+                .filter((p) => p.categoria === cat)
+                .map((producto) => (
+                  <ProductCard {...producto} />
+                ))}
+
+            </div>
+
+          </section>
+
+        ))
+      }
+
     </div>
-    <p class="results-count" id="results-count">Mostrando {productos.length} productos</p>
-    <div class="grilla" id="product-grid">
-      {productos.map((producto) => <ProductCard {...producto} />)}
-    </div>
-    <p class="empty-results" id="empty-results" hidden>No encontramos productos con esa búsqueda.</p>
-  </section>
-  <script>
-    const search = document.querySelector<HTMLInputElement>("#product-search");
-    const filter = document.querySelector<HTMLSelectElement>("#category-filter");
-    const cards = [...document.querySelectorAll<HTMLElement>("#product-grid .product-card")];
-    const count = document.querySelector<HTMLElement>("#results-count");
-    const empty = document.querySelector<HTMLElement>("#empty-results");
-    function filterProducts() {
-      const term = search?.value.trim().toLocaleLowerCase("es") ?? "";
-      const category = filter?.value ?? "all";
-      let visible = 0;
-      cards.forEach((card) => {
-        const text = card.textContent?.toLocaleLowerCase("es") ?? "";
-        const matches = text.includes(term) && (category === "all" || card.querySelector(".category-tag")?.textContent === category);
-        card.hidden = !matches;
-        if (matches) visible++;
-      });
-      if (count) count.textContent = `Mostrando ${visible} ${visible === 1 ? "producto" : "productos"}`;
-      if (empty) empty.hidden = visible !== 0;
-    }
-    search?.addEventListener("input", filterProducts);
-    filter?.addEventListener("change", filterProducts);
-  </script>
-  <style>
-    .empty-results{padding:28px;text-align:center;color:#716a64;background:#fff;border-radius:12px}
-    [hidden]{display:none!important}
-  </style>
+
+  </div>
+
 </Layout>
+
+<style>
+  /*
+    GRID TEMPLATE AREAS:
+    Fila 1: el título ocupa las dos columnas.
+    Fila 2: barra lateral izquierda y contenido derecha.
+  */
+
+  .catalogo {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+
+    grid-template-areas:
+      "titulo titulo"
+      "lateral principal";
+
+    gap: 8px 32px;
+    align-items: start;
+  }
+
+  /* TÍTULO DEL CATÁLOGO */
+  .titulo-catalogo {
+    grid-area: titulo;
+  }
+
+  /* BARRA LATERAL */
+  .catalogo :global(.lateral) {
+    grid-area: lateral;
+  }
+
+  /* CONTENIDO PRINCIPAL */
+  .principal {
+    grid-area: principal;
+    min-width: 0;
+  }
+
+  /* CONTADOR DE PRODUCTOS */
+  .contador {
+    color: var(--suave, #716a64);
+    margin-top: -8px;
+    margin-bottom: 16px;
+  }
+
+  /* CELULARES: UNA SOLA COLUMNA */
+  @media (max-width: 800px) {
+
+    .catalogo {
+      grid-template-columns: 1fr;
+
+      grid-template-areas:
+        "titulo"
+        "lateral"
+        "principal";
+
+      row-gap: 24px;
+    }
+
+  }
+</style>
